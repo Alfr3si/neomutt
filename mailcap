@@ -1,0 +1,2 @@
+text/html; /mnt/c/Program\ Files/BraveSoftware/Brave-Browser/Application/brave.exe %s; test=test -n "$IS_WSL"
+text/html; w3m -I %{charset} -T text/html; copiousoutput

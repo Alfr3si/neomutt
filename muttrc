@@ -1,0 +1,175 @@
+#  _ __   ___  ___  _ __ ___  _   _| |_| |_ 
+# | '_ \ / _ \/ _ \| '_ ` _ \| | | | __| __|
+# | | | |  __/ (_) | | | | | | |_| | |_| |_ 
+# |_| |_|\___|\___/|_| |_| |_|\__,_|\__|\__|
+#
+# configured 
+# by Alf
+
+set editor = 'nvim'
+set realname = "Luis Alfredo"
+set from = $GMAIL
+set use_from = yes
+
+set imap_user = $GMAIL
+set my_pass = `gpg --batch --quiet --decrypt ~/.config/neomutt/password.gpg`
+set imap_pass = $my_pass
+set smtp_url = "smtps://$GMAIL:$my_pass@smtp.gmail.com:465"
+set my_pass = ""
+
+# carpetas remotas
+set folder = "imaps://imap.gmail.com:993"
+set spoolfile = "+INBOX"
+set postponed = "+[Gmail]/Drafts"
+set record = "+[Gmail]/Sent Mail"
+set trash = "+[Gmail]/Trash"
+set my_spam = "+[Gmail]/Spam"
+set my_archive = "+[GMAIL]/All Mail"
+set my_starred = "+[Gmail]/Starred"
+# folders insidebar
+mailboxes +INBOX "+[Gmail]/All Mail" "+[Gmail]/Sent Mail" +[Gmail]/Drafts +[Gmail]/Starred +[Gmail]/Spam +[Gmail]/Trash
+
+# optimizacion de rendimiento
+set my_tmp_cache =  `mkdir -p /dev/shm/neomutt_cache/headers /dev/shm/neomutt_cache/bodies`
+set header_cache = /dev/shm/neomutt_cache/headers
+set message_cachedir = /dev/shm/neomutt_cache/bodies
+set mail_check = 60
+set sleep_time = 0
+set sort = threads 
+set sort_aux = reverse-last-date-received
+set sort_re = yes
+set date_format = "%d/%m/%y %I:%M%p"
+set index_format = "%4C %Z %d %-15.15L %s %*  (%4c)"
+
+# sidebar
+set sidebar_visible = no
+set sidebar_width = 18
+set sidebar_short_path = yes
+set sidebar_divider_char = '│'
+set sidebar_format = '%D%?F? [%F]?%* %?N?%N/? %?S?%S?'
+set mail_check_stats
+set sidebar_delim_chars = '/.'    # Define dónde debe cortar la ruta
+set sidebar_folder_indent = no    # Evita que el texto se mueva a la derecha
+
+# binds 
+bind index,pager i noop
+bind index,pager g noop
+bind index \Cf noop
+bind index,pager M noop
+bind index,pager C noop
+bind editor <space> noop
+
+set abort_key = "<Esc>"
+
+bind index,pager B sidebar-toggle-visible
+bind index,pager \Ck sidebar-prev
+bind index,pager \Cj sidebar-next
+bind index,pager \Cy sidebar-open
+bind index gg first-entry
+bind index G last-entry
+bind pager j next-line
+bind pager k previous-line
+bind index j next-entry
+bind index k previous-entry
+bind index D delete-message
+bind index U undelete-message
+bind browser gg top-page
+bind browser G bottom-page
+bind pager gg top
+bind pager G bottom
+
+# preview
+set mailcap_path = ~/.config/neomutt/mailcap
+auto_view text/html
+alternative_order text/plain text/html
+# security
+set history = 0
+set save_history = 0
+set crypt_use_gpgme = yes
+set crypt_autosign = yes
+set crypt_replyencrypt = yes
+# --- Force Secure Connection ---
+set ssl_force_tls = yes
+set ssl_starttls = yes
+set ssl_verify_host = yes
+set ssl_verify_dates = yes
+set certificate_file = ~/.config/neomutt/certificates
+set crypt_replysign = yes
+set crypt_verify_sig = yes
+set postpone_encrypt = yes
+set crypt_confirmhook = no
+
+# Default index colors:
+color index yellow default '.*'
+color index_author red default '.*'
+color index_number blue default
+color index_subject cyan default '.*'
+
+# New mail is boldened:
+color index brightyellow black "~N"
+color index_author brightred black "~N"
+color index_subject brightcyan black "~N"
+
+# Tagged mail is highlighted:
+color index brightyellow blue "~T"
+color index_author brightred blue "~T"
+color index_subject brightcyan blue "~T"
+
+# Flagged mail is highlighted:
+color index brightgreen default "~F"
+color index_subject brightgreen default "~F"
+color index_author brightgreen default "~F"
+
+# Other colors and aesthetic settings:
+mono bold bold
+mono underline underline
+mono indicator reverse
+mono error bold
+color normal default default
+color indicator brightblack white
+color sidebar_highlight red default
+color sidebar_divider brightblack black
+color sidebar_flagged red black
+color sidebar_new green black
+color error red default
+color tilde black default
+color message cyan default
+color markers red white
+color attachment white default
+color search brightmagenta default
+color status brightyellow black
+color hdrdefault brightgreen default
+color quoted green default
+color quoted1 blue default
+color quoted2 cyan default
+color quoted3 yellow default
+color quoted4 red default
+color quoted5 brightred default
+color signature brightgreen default
+color bold black default
+color underline black default
+
+# Regex highlighting:
+color header brightmagenta default "^From"
+color header brightcyan default "^Subject"
+color header brightwhite default "^(CC|BCC)"
+color header blue default ".*"
+color body brightred default "[\-\.+_a-zA-Z0-9]+@[\-\.a-zA-Z0-9]+" # Email addresses
+color body brightblue default "(https?|ftp)://[\-\.,/%~_:?&=\#a-zA-Z0-9]+" # URL
+color body green default "\`[^\`]*\`" # Green text between ` and `
+color body brightblue default "^# \.*" # Headings as bold blue
+color body brightcyan default "^## \.*" # Subheadings as bold cyan
+color body brightgreen default "^### \.*" # Subsubheadings as bold green
+color body yellow default "^(\t| )*(-|\\*) \.*" # List items as yellow
+color body brightcyan default "[;:][-o][)/(|]" # emoticons
+color body brightcyan default "[;:][)(|]" # emoticons
+color body brightcyan default "[ ][*][^*]*[*][ ]?" # more emoticon?
+color body brightcyan default "[ ]?[*][^*]*[*][ ]" # more emoticon?
+color body red default "(BAD signature)"
+color body cyan default "(Good signature)"
+color body brightblack default "^gpg: Good signature .*"
+color body brightyellow default "^gpg: "
+color body brightyellow red "^gpg: BAD signature from.*"
+mono body bold "^gpg: Good signature"
+mono body bold "^gpg: BAD signature from.*"
+color body red default "([a-z][a-z0-9+-]*://(((([a-z0-9_.!~*'();:&=+$,-]|%[0-9a-f][0-9a-f])*@)?((([a-z0-9]([a-z0-9-]*[a-z0-9])?)\\.)*([a-z]([a-z0-9-]*[a-z0-9])?)\\.?|[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+)(:[0-9]+)?)|([a-z0-9_.!~*'()$,;:@&=+-]|%[0-9a-f][0-9a-f])+)(/([a-z0-9_.!~*'():@&=+$,-]|%[0-9a-f][0-9a-f])*(;([a-z0-9_.!~*'():@&=+$,-]|%[0-9a-f][0-9a-f])*)*(/([a-z0-9_.!~*'():@&=+$,-]|%[0-9a-f][0-9a-f])*(;([a-z0-9_.!~*'():@&=+$,-]|%[0-9a-f][0-9a-f])*)*)*)?(\\?([a-z0-9_.!~*'();/?:@&=+$,-]|%[0-9a-f][0-9a-f])*)?(#([a-z0-9_.!~*'();/?:@&=+$,-]|%[0-9a-f][0-9a-f])*)?|(www|ftp)\\.(([a-z0-9]([a-z0-9-]*[a-z0-9])?)\\.)*([a-z]([a-z0-9-]*[a-z0-9])?)\\.?(:[0-9]+)?(/([-a-z0-9_.!~*'():@&=+$,]|%[0-9a-f][0-9a-f])*(;([-a-z0-9_.!~*'():@&=+$,]|%[0-9a-f][0-9a-f])*)*(/([-a-z0-9_.!~*'():@&=+$,]|%[0-9a-f][0-9a-f])*(;([-a-z0-9_.!~*'():@&=+$,]|%[0-9a-f][0-9a-f])*)*)*)?(\\?([-a-z0-9_.!~*'();/?:@&=+$,]|%[0-9a-f][0-9a-f])*)?(#([-a-z0-9_.!~*'();/?:@&=+$,]|%[0-9a-f][0-9a-f])*)?)[^].,:;!)? \t\r\n<>\"]"
